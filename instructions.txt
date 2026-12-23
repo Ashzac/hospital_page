@@ -1,0 +1,15 @@
+-->installing pip and venv
+python -m venv venv
+python.exe -m pip install --upgrade pip    
+
+-->sentiment analyser 
+pip install vaderSentiment   
+
+--> how to start your flask app in your local host
+---------------------------------------
+pip install flask   
+python -m pip install flask flask-wtf    
+set FLASK_APP=hospital_test.py     
+python -m flask --app hospital_test run --debug
+--------------------------------------- 
+    
