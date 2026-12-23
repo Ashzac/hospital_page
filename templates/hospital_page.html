@@ -1,0 +1,54 @@
+{%extends "hospital_page_layout.html"%}
+{%block hospital_details%}
+<form method="POST" action="{{url_for('hospital_main_page')}}">
+    {{submit_choice_button.hidden_tag()}}
+    {{disease_button_form.hidden_tag()}}
+    {{location_button_form.hidden_tag()}}
+    {{distance_button_form.hidden_tag()}}
+    <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+           {{submit_choice_button.form_submit_button}}
+        </button>
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+            <a class="dropdown-item">{{disease_button_form.disease}}</a>
+        </div>
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+            <a class="dropdown-item">{{location_button_form.location}}</a>
+        </div>
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+            <a class="dropdown-item">{{distance_button_form.distance}}</a>
+        </div>
+    </div>
+</form> 
+{% for tar_hosp in filtered_list%}
+    {% for item_dis in hospital_dict%}
+        {% for hospital in item_dis%}
+            {%if hospital == tar_hosp%}
+                <div class="card" style="width: 18rem;">
+                    <div class="card-body">
+                        <h5 class=>{{hospital}}</h5>
+                            {% for dis in item_dis[hospital]["specializations"]%}
+                                {% if dis in disease_choices%}
+                                    <p class="card-text">{{dis}}</p>
+                                {% endif %}
+                            {%endfor%}
+                            <p class="card-text">{{item_dis[hospital]["location"]}}</p>
+                            <p class="card-text">{{item_dis[hospital]["age_category"]}}</p>
+                            {% for item in distance_wise_dict%}
+                                {% if item[0] == hospital%}
+                                    <p class="card-text">{{item[1]}}</p>
+                                {% endif %}
+                            {% endfor%}
+                            {% for item in comment_grade_list%}
+                                {% if item[0] == hospital%}
+                                    <p class="card-text">{{item[1]}}</p>
+                                {% endif%}
+                            {% endfor%}
+                            <a href="#" class="card-link">MAKE AN APPOINTMENT</a>
+                    </div>
+                </div>
+            {%endif%}
+        {%endfor%}
+    {%endfor%}
+{% endfor%}
+{% endblock hospital_details%}
