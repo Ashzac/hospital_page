@@ -27,9 +27,15 @@
                 <div class="card" style="width: 18rem;">
                     <div class="card-body">
                         <h5 class=>{{hospital}}</h5>
-                            {% for dis in item_dis[hospital]["specializations"]%}
-                                {% if dis in disease_choices%}
-                                    <p class="card-text">{{dis}}</p>
+                            {% for item in disease_wise_dict%}
+                                {% if item[0] == hospital%}
+                                    {% if item[1] in item_dis[hospital]["specializations"]%}
+                                        <p class="card-text">{{item[1]}}</p>
+                                    {% else %}
+                                        {% for dis in item_dis[hospital]["specializations"]%}
+                                                <span>{{dis}}</span>
+                                        {% endfor %}
+                                    {% endif %}
                                 {% endif %}
                             {%endfor%}
                             <p class="card-text">{{item_dis[hospital]["location"]}}</p>
