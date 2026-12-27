@@ -31,7 +31,7 @@ comment_grade_list = []
 disease_choices = ""
 location_choices = ""
 distance_choice = 0
-@app.route('/main_page',methods=["GET","POST"])
+@app.route('/',methods=["GET","POST"])
 def hospital_main_page():
     global disease_wise_dict,district_wise_dict,distance_wise_dict,comment_grade_list
     global disease_choices,location_choices,distance_choice
